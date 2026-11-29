@@ -1,0 +1,139 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.tanksense.app"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-feature
+11-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:4:5-90
+12        android:name="android.hardware.bluetooth_le"
+12-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:4:19-63
+13        android:required="true" />
+13-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:4:64-87
+14
+15    <uses-permission
+15-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:6:5-95
+16        android:name="android.permission.BLUETOOTH"
+16-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:6:22-65
+17        android:maxSdkVersion="30" />
+17-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:6:66-92
+18    <uses-permission
+18-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:7:5-101
+19        android:name="android.permission.BLUETOOTH_ADMIN"
+19-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:7:22-71
+20        android:maxSdkVersion="30" />
+20-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:7:72-98
+21    <uses-permission
+21-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:8:5-106
+22        android:name="android.permission.ACCESS_FINE_LOCATION"
+22-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:8:22-76
+23        android:maxSdkVersion="30" />
+23-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:8:77-103
+24    <uses-permission
+24-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:9:5-120
+25        android:name="android.permission.BLUETOOTH_SCAN"
+25-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:9:22-70
+26        android:usesPermissionFlags="neverForLocation" />
+26-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:9:71-117
+27    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+27-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:10:5-76
+27-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:10:22-73
+28    <uses-permission android:name="android.permission.INTERNET" />
+28-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:11:5-67
+28-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:11:22-64
+29    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+29-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:12:5-79
+29-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:12:22-76
+30    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+30-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:13:5-77
+30-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:13:22-74
+31    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+31-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:14:5-77
+31-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:14:22-74
+32    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+32-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:15:5-89
+32-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:15:22-86
+33    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+33-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:16:5-81
+33-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:16:22-78
+34    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+34-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:17:5-95
+34-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:17:22-92
+35
+36    <application
+36-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:19:5-53:19
+37        android:allowBackup="false"
+37-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:20:9-36
+38        android:debuggable="true"
+39        android:extractNativeLibs="false"
+40        android:icon="@mipmap/ic_launcher"
+40-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:21:9-43
+41        android:label="TankSense"
+41-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:23:9-34
+42        android:roundIcon="@mipmap/ic_launcher"
+42-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:22:9-48
+43        android:supportsRtl="true"
+43-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:24:9-35
+44        android:testOnly="true"
+45        android:theme="@style/AppTheme"
+45-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:26:9-40
+46        android:usesCleartextTraffic="true" >
+46-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:25:9-44
+47        <activity
+47-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:28:9-37:20
+48            android:name="com.tanksense.app.MainActivity"
+48-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:29:13-41
+49            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+49-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:31:13-81
+50            android:exported="true"
+50-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:30:13-36
+51            android:windowSoftInputMode="adjustResize" >
+51-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:32:13-55
+52            <intent-filter>
+52-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:33:13-36:29
+53                <action android:name="android.intent.action.MAIN" />
+53-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:34:17-69
+53-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:34:25-66
+54
+55                <category android:name="android.intent.category.LAUNCHER" />
+55-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:35:17-77
+55-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:35:27-74
+56            </intent-filter>
+57        </activity>
+58
+59        <service
+59-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:39:9-46:19
+60            android:name="com.tanksense.app.MonitorService"
+60-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:40:13-43
+61            android:exported="false"
+61-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:41:13-37
+62            android:foregroundServiceType="specialUse" >
+62-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:42:13-55
+63            <property
+63-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:43:13-45:90
+64                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+64-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:44:17-76
+65                android:value="Monitoring local water tank sensor on the home network" />
+65-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:45:17-87
+66        </service>
+67
+68        <receiver
+68-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:48:9-52:20
+69            android:name="com.tanksense.app.BootReceiver"
+69-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:48:19-47
+70            android:exported="true" >
+70-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:48:48-71
+71            <intent-filter>
+71-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:49:13-51:29
+72                <action android:name="android.intent.action.BOOT_COMPLETED" />
+72-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:50:17-79
+72-->C:\Users\mokra\OneDrive\Desktop\TankSense_Android\app\src\main\AndroidManifest.xml:50:25-76
+73            </intent-filter>
+74        </receiver>
+75    </application>
+76
+77</manifest>

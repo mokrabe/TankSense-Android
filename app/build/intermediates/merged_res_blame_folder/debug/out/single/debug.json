@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.tanksense.app-merged_res-4:/drawable_ic_notify.xml.flat",
+        "source": "com.tanksense.app-main-6:/drawable/ic_notify.xml"
+    },
+    {
+        "merged": "com.tanksense.app-merged_res-4:/drawable_ic_launcher_fg.xml.flat",
+        "source": "com.tanksense.app-main-6:/drawable/ic_launcher_fg.xml"
+    },
+    {
+        "merged": "com.tanksense.app-merged_res-4:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.tanksense.app-main-6:/mipmap-anydpi-v26/ic_launcher.xml"
+    }
+]

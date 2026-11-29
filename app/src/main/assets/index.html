@@ -1,0 +1,193 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TankSense</title><style>
+:root{--c:hsl(180 100% 55%);--bg:#050a14;--tx:#e8f6ff;--mu:#7f95ad;--g:rgba(255,255,255,.07);--gb:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:radial-gradient(900px 600px at 80% -10%,#00e5ff2e,transparent 60%),radial-gradient(700px 500px at 0% 110%,#1a2a6c66,transparent 60%),var(--bg);color:var(--tx);font-family:'Segoe UI',Roboto,'Noto Sans Arabic',system-ui,sans-serif;padding:14px 14px 40px}
+.wrap{max-width:720px;margin:auto;display:grid;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px}
+h1{font-size:20px;font-weight:800}h1 small{display:block;font-size:12px;font-weight:400;color:var(--mu)}h2{font-size:18px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid var(--gb);border-radius:24px;box-shadow:0 20px 50px #0008,inset 0 1px 0 #fff3}
+button,select,input{font:inherit;color:var(--tx)}
+.btn{padding:13px 16px;border-radius:15px;border:1px solid var(--gb);background:var(--g);cursor:pointer;font-weight:600}
+.btn:active,.btn.on{border-color:#00e5ff;box-shadow:0 0 18px #00e5ff55}
+.btn.pri{background:#00e5ff30}.btn.dan{border-color:#ff4d6d66}
+input,select{padding:12px;border-radius:12px;border:1px solid var(--gb);background:#0006;outline:none;width:100%}
+input:focus,select:focus{border-color:#00e5ff}
+label{font-size:12px;color:var(--mu);display:grid;gap:6px}
+.note{font-size:13px;color:var(--mu);line-height:1.9}
+.list{display:grid;gap:12px}
+.card{display:flex;align-items:center;gap:14px;padding:16px}
+.card.off{opacity:.55}
+.mini{width:44px;height:70px;border-radius:12px;border:2px solid var(--c);position:relative;overflow:hidden;background:#ffffff0a;flex:none}
+.mini i{position:absolute;inset:auto 0 0 0;transition:height 1s}
+.card .m{flex:1;display:grid;gap:4px;min-width:0}.card b{font-size:16px}
+.pc{font-size:30px;font-weight:800;direction:ltr}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--gb);width:fit-content}
+.tag.bad{border-color:#ff4d6d;color:#ffd0d8;background:#ff4d6d22}.tag.ok{border-color:#3ddc8466;color:#b9f5d0}
+.empty{text-align:center;padding:36px 20px;display:grid;gap:14px;justify-items:center}
+.sheet{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet.show{display:flex}
+.sb{width:100%;max-width:720px;max-height:94vh;overflow:auto;background:#0a1322;border:1px solid var(--gb);border-radius:28px 28px 0 0;padding:20px 18px 28px;display:grid;gap:14px;align-content:start}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.x{background:none;border:0;font-size:22px;color:var(--mu);padding:4px 8px}
+.seg{display:flex;gap:8px}.seg .btn{flex:1;padding:11px 6px;font-size:13px}
+.tab{display:none;gap:12px}.tab.show{display:grid}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero2{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.hero2 svg{width:100%;filter:drop-shadow(0 0 14px var(--c))}
+.big{font-size:56px;font-weight:800;line-height:1;color:var(--c);text-shadow:0 0 24px var(--c);direction:ltr;text-align:center}.big sup{font-size:.35em}
+.lbl{text-align:center;color:var(--mu);font-size:13px;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.k{padding:10px 12px;border-radius:14px;background:var(--g);border:1px solid var(--gb)}.k span{font-size:11px;color:var(--mu)}.k b{display:block;font-size:16px;direction:ltr;text-align:right}
+.alert{display:none;padding:12px;border-radius:14px;font-weight:700;text-align:center;border:1px solid #ff4d6d;background:#ff4d6d22;color:#ffd0d8}
+.alert.low{border-color:#ffb020;background:#ffb02022;color:#ffe6b3}
+.nets,.found{display:grid;gap:6px;max-height:210px;overflow:auto}
+.net{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border-radius:12px;background:var(--g);border:1px solid transparent}
+.net:active,.net.sel{border-color:#00e5ff}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:4px;border-radius:4px;background:var(--gb)}.steps i.on{background:#00e5ff;box-shadow:0 0 10px #00e5ff}
+.radar{width:120px;height:120px;border-radius:50%;border:2px solid #00e5ff66;position:relative;margin:6px auto;display:grid;place-items:center;font-size:34px}
+.radar:before,.radar:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #00e5ff;animation:rd 2s infinite;opacity:0}.radar:after{animation-delay:1s}
+@keyframes rd{from{transform:scale(.4);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.spin{width:42px;height:42px;border-radius:50%;border:4px solid #ffffff22;border-top-color:#00e5ff;animation:sp 1s linear infinite;margin:10px auto}@keyframes sp{to{transform:rotate(360deg)}}
+.ok{color:#3ddc84}.er{color:#ff8da1}
+.w1{animation:w 5s linear infinite}@keyframes w{to{transform:translateX(-70px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="wrap">
+<header><h1>TankSense<small>مراقبة مستوى الخزان</small></h1><button class="btn pri" onclick="wiz()">＋ إضافة حساس</button></header>
+<div class="list" id="list"></div>
+</div>
+<div class="sheet" id="sheet"><div class="sb glass" id="sb"></div></div>
+<script>
+const A=window.Android,$=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jl=(k,d)=>{try{const v=A.load(k);return v?JSON.parse(v):d}catch(e){return d}};
+let devs=jl('devices',[]),set=Object.assign({notif:true,low:20,high:95,offMin:3},jl('settings',{}));
+let cd=null,mode='',W={},rid=0,pend={};
+const saveD=()=>A.store('devices',JSON.stringify(devs.map(({s,on,fail,...d})=>d)));
+const saveS=()=>A.store('settings',JSON.stringify(set));
+const hue=p=>Math.round(p*1.7),col=p=>`hsl(${hue(p)} 100% 55%)`;
+
+/* ---------- جسر أندرويد ---------- */
+const http=(m,u,b,t)=>new Promise(r=>{const id=++rid;pend[id]=r;A.http(id,m,u,b||'',t||'')});
+window.onNative=(t,s)=>{
+  if(t=='http'){const d=JSON.parse(s),f=pend[d.id];delete pend[d.id];f&&f(d)}
+  else if(t=='ip'){const d=JSON.parse(s),v=devs.find(x=>x.id==d.id);if(v&&d.ip){v.ip=d.ip;saveD()}}
+  else if(t=='perm'){const d=JSON.parse(s);if(d.kind=='ble'&&d.ok&&mode=='w')bleStart();if(d.kind=='notif'&&d.ok)A.startMonitor()}
+  else if(mode=='w')wev(t,s)};
+window.onBack=()=>{if($('#sheet').classList.contains('show')){closeSheet();return true}return false};
+const stat=async d=>{const r=await http('GET','http://'+d.ip+'/api/status','',d.token);if(r.status==200)try{return JSON.parse(r.body)}catch(e){}return null};
+
+/* ---------- القائمة ---------- */
+async function poll(){
+  const fresh=jl('devices',[]);                                   // الخدمة قد تحدّث العنوان
+  fresh.forEach(f=>{const d=devs.find(x=>x.id==f.id);if(d&&f.ip)d.ip=f.ip});
+  await Promise.all(devs.map(async d=>{const s=await stat(d);if(s){d.s=s;d.on=true;d.fail=0}else{d.on=false;d.fail=(d.fail||0)+1;if(d.fail==2)A.findIp(d.id)}}));
+  renderList();if(mode=='d'&&cd)updD()}
+function renderList(){const L=$('#list');
+  if(!devs.length){L.innerHTML=`<div class="glass empty"><div style="font-size:54px">💧</div><h2>لا توجد حساسات بعد</h2><div class="note">شغّل الحساس ثم اضغط «إضافة حساس». سيجده التطبيق عبر البلوتوث ويثبّت عليه شبكة الواي فاي تلقائيًا.</div><button class="btn pri" onclick="wiz()">ابدأ الاقتران</button></div>`;return}
+  L.innerHTML=devs.map(d=>{const s=d.s,p=s?Math.round(s.p):0;
+    const tag=!d.on?'<span class="tag bad">غير متصل</span>':s.f?'<span class="tag bad">⛔ عوامة الفيضان</span>':!s.ok?'<span class="tag bad">الحساس لا يستجيب</span>':'<span class="tag ok">متصل</span>';
+    return `<div class="glass card ${d.on?'':'off'}" onclick="openD('${d.id}')"><div class="mini" style="border-color:${col(p)}"><i style="height:${p}%;background:${col(p)}"></i></div><div class="m"><b>${esc(d.name)}</b>${tag}<span class="note" dir="ltr" style="text-align:right">${s?Math.round(s.l)+' L':'–'}</span></div><div class="pc" style="color:${col(p)}">${s?p:'–'}%</div></div>`}).join('')}
+
+/* ---------- معالج الاقتران عبر البلوتوث ---------- */
+const bar=n=>`<div class="steps">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const head=t=>`<div class="dh"><h2>${t}</h2><button class="x" onclick="closeSheet()">✕</button></div>`;
+function closeSheet(){A.bleClose();$('#sheet').classList.remove('show');mode='';cd=null;W={};document.documentElement.style.setProperty('--c','hsl(180 100% 55%)')}
+function wiz(existing){W={step:'scan',found:[],ex:existing||null};mode='w';$('#sheet').classList.add('show');bleStart()}
+function bleStart(){
+  if(!A.hasPerm('ble')){W.step='perm';draw();A.askPerm('ble');return}
+  W.step='scan';W.found=[];W.done=0;draw();A.bleScan()}
+function wev(t,s){
+  if(t=='btoff'){W.step='btoff';draw()}
+  else if(t=='found'){const f=JSON.parse(s);if(!W.found.find(x=>x.addr==f.addr))W.found.push(f);
+    if(W.step=='scan'){draw()}}
+  else if(t=='scandone'){W.done=1;if(W.step=='scan')draw()}
+  else if(t=='scanfail'){W.step='fail';W.err='تعذّر بدء البحث عبر البلوتوث ('+s+')';draw()}
+  else if(t=='ready'){A.bleSend(JSON.stringify({c:'hello'}))}
+  else if(t=='disc'){if(W.step=='conn'||W.step=='wait'){W.step='fail';W.err='انقطع الاتصال بالحساس. قرّب الهاتف وأعد المحاولة.';draw()}}
+  else if(t=='err'){if(W.step=='conn'){W.step='fail';W.err='تعذّر الاتصال بالحساس ('+s+').';draw()}}
+  else if(t=='msg'){let m;try{m=JSON.parse(s)}catch(e){return}
+    if(m.r=='hello'){W.info=m;W.step='wifi';W.nets=null;draw();A.bleSend(JSON.stringify({c:'scan'}))}
+    else if(m.r=='scan'){W.nets=m.n||[];if(W.step=='wifi')draw()}
+    else if(m.r=='wifi'){
+      if(m.ok){finish(m.ip)}else{W.step='wifi';W.msg='فشل الاتصال بالشبكة — تأكد من كلمة المرور. أُعيدت الشبكة السابقة.';draw()}}}}
+function pick(a){W.step='conn';draw();A.bleConnect(a)}
+function chooseNet(i){W.ss=W.nets[i].s;draw();$('#pw').focus()}
+function sendWifi(){const s=($('#ss').value||'').trim(),p=$('#pw').value;if(!s){W.msg='اختر شبكة أو اكتب اسمها';draw();return}
+  W.ss=s;W.step='wait';draw();A.bleSend(JSON.stringify({c:'wifi',s:s,p:p}))}
+async function finish(ip){
+  const ex=W.ex||devs.find(x=>x.id==W.info.id);
+  const d={id:W.info.id,name:(ex&&ex.name)||'خزان الماء',ip:ip,token:W.info.token};
+  devs=devs.filter(x=>x.id!=d.id);devs.push(d);saveD();
+  A.bleSend(JSON.stringify({c:'done'}));await sleep(800);A.bleClose();
+  W.step='ok';W.ip=ip;W.ssid=W.ss;W.dev=d;draw();A.startMonitor();
+  if(!A.hasPerm('notif'))A.askPerm('notif');poll()}
+function draw(){const e=$('#sb');const s=W.step;
+  if(s=='perm')e.innerHTML=head('إضافة حساس')+bar(1)+`<div class="spin"></div><div class="note" style="text-align:center">اسمح للتطبيق بالوصول إلى الأجهزة القريبة (البلوتوث) لإيجاد الحساس.</div><button class="btn pri" onclick="bleStart()">إعادة المحاولة</button>`;
+  else if(s=='btoff')e.innerHTML=head('البلوتوث مغلق')+bar(1)+`<div class="note">فعّل البلوتوث ثم اضغط «بحث».</div><button class="btn" onclick="A.btEnable()">تفعيل البلوتوث</button><button class="btn pri" onclick="bleStart()">بحث</button>`;
+  else if(s=='scan')e.innerHTML=head('وضع الاقتران')+bar(1)+`<div class="note"><b>١.</b> شغّل الحساس. في أول تشغيل يدخل وضع الاقتران تلقائيًا.<br><b>٢.</b> إن كان مُقترنًا سابقًا: اضغط زر <b>BOOT</b> على الحساس <b>3 ثوانٍ</b> حتى يومض الـ LED بسرعة.<br><b>٣.</b> قرّب الهاتف من الحساس.</div>
+   ${W.found.length?`<div class="found">${W.found.map(f=>`<div class="net" onclick="pick('${f.addr}')"><span>📡 ${esc(f.name)}</span><span dir="ltr" class="note">${f.rssi} dBm</span></div>`).join('')}</div><div class="note">اضغط على الحساس للاقتران.</div>`
+   :(W.done?`<div class="note er" style="text-align:center">لم يُعثر على حساس في وضع الاقتران.</div>`:`<div class="radar">📡</div><div class="note" style="text-align:center">جارٍ البحث عن الحساس…</div>`)}
+   ${W.done?`<button class="btn pri" onclick="bleStart()">بحث مرة أخرى</button>`:''}`;
+  else if(s=='conn')e.innerHTML=head('جارٍ الاقتران')+bar(2)+`<div class="spin"></div><div class="note" style="text-align:center">الاتصال بالحساس عبر البلوتوث…</div>`;
+  else if(s=='wifi')e.innerHTML=head('تثبيت شبكة الواي فاي')+bar(2)+`<div class="note ok">✓ تم الاتصال بالحساس <b dir="ltr">${esc(W.info.name)}</b></div>
+   <div class="note">اختر شبكة المنزل. الحساس يدعم <b>2.4GHz</b> فقط.</div>
+   ${W.nets==null?'<div class="spin"></div><div class="note" style="text-align:center">الحساس يبحث عن الشبكات…</div>':
+     `<div class="nets">${W.nets.map((n,i)=>`<div class="net ${W.ss==n.s?'sel':''}" onclick="chooseNet(${i})"><span>${esc(n.s)}</span><span dir="ltr" class="note">${n.r} dBm ${n.l?'🔒':''}</span></div>`).join('')||'<div class="note">لا نتائج — اكتب اسم الشبكة يدويًا.</div>'}</div>
+     <button class="btn" onclick="W.nets=null;draw();A.bleSend(JSON.stringify({c:'scan'}))">🔄 تحديث القائمة</button>`}
+   <label>اسم الشبكة<input id="ss" value="${esc(W.ss||'')}" autocapitalize="none" autocorrect="off"></label>
+   <label>كلمة المرور<input id="pw" type="password" autocapitalize="none"></label>
+   ${W.msg?`<div class="note er">${W.msg}</div>`:''}<button class="btn pri" onclick="sendWifi()">تثبيت الشبكة</button>`;
+  else if(s=='wait')e.innerHTML=head('جارٍ التثبيت')+bar(3)+`<div class="spin"></div><div class="note" style="text-align:center">الحساس يتصل بالشبكة «${esc(W.ss)}»… قد يستغرق حتى 25 ثانية. أبقِ الهاتف قريبًا.</div>`;
+  else if(s=='ok')e.innerHTML=head('اكتمل')+bar(3)+`<div style="text-align:center;font-size:56px">✅</div><h2 style="text-align:center">تم الاقتران وتثبيت الشبكة</h2>
+   <div class="note" style="text-align:center">الحساس متصل بـ «${esc(W.ssid)}» · العنوان <b dir="ltr">${esc(W.ip)}</b><br>تأكد أن هاتفك على نفس الشبكة ليظهر المستوى والإشعارات.</div>
+   <label>اسم الحساس<input id="nn" value="${esc(W.dev.name)}"></label>
+   <button class="btn pri" onclick="W.dev.name=$('#nn').value||W.dev.name;saveD();closeSheet();poll()">تم</button>`;
+  else if(s=='fail')e.innerHTML=head('تعذّر الاقتران')+`<div class="note er">${esc(W.err)}</div><button class="btn pri" onclick="bleStart()">إعادة المحاولة</button>`}
+
+/* ---------- صفحة الحساس ---------- */
+function openD(id){cd=devs.find(x=>x.id==id);if(!cd)return;cd._cfg=0;mode='d';$('#sheet').classList.add('show');
+  $('#sb').innerHTML=head(`<span id="dn">${esc(cd.name)}</span>`)+`<div class="alert" id="al"></div>
+  <div class="hero2"><svg viewBox="0 0 200 300"><defs><clipPath id="cp"><rect x="30" y="24" width="140" height="256" rx="30"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.95"/><stop offset="1" style="stop-color:var(--c);stop-opacity:.45"/></linearGradient></defs>
+  <rect x="30" y="24" width="140" height="256" rx="30" fill="#ffffff0a"/><g clip-path="url(#cp)"><g id="lv" style="transition:transform 1.4s" transform="translate(0,280)"><g class="w1"><path d="M-70 10Q-52 0-35 10T0 10T35 10T70 10T105 10T140 10T175 10T210 10T245 10V300H-70Z" fill="url(#wg)"/></g></g></g>
+  <rect x="30" y="24" width="140" height="256" rx="30" fill="none" stroke="var(--c)" stroke-width="3"/><rect x="88" y="10" width="24" height="14" rx="4" fill="#ffffff22" stroke="var(--c)"/></svg>
+  <div><div class="big"><span id="pc">–</span><sup>%</sup></div><div class="lbl" id="st">…</div><div class="grid"><div class="k"><span>الكمية</span><b id="lt">–</b></div><div class="k"><span>السعة</span><b id="cp2">–</b></div><div class="k"><span>المسافة</span><b id="ds">–</b></div><div class="k"><span>الواي فاي</span><b id="wf" style="font-size:12px">–</b></div></div></div></div>
+  <div class="seg" id="tabs"><button class="btn on" data-t="t1">⚙ الخزان</button><button class="btn" data-t="t2">🔔 التنبيهات</button><button class="btn" data-t="t3">🔧 الحساس</button></div>
+  <div class="tab show" id="t1"><div class="row"><label>الشكل<select id="sh" onchange="shp()"><option value="0">مستطيل</option><option value="1">اسطواني</option></select></label><label>ارتفاع الماء الأقصى (سم)<input id="h" type="number" step="0.1" inputmode="decimal"></label></div>
+  <div class="row"><label><span id="la">الطول (سم)</span><input id="a" type="number" step="0.1" inputmode="decimal"></label><label id="lb">العرض (سم)<input id="b" type="number" step="0.1" inputmode="decimal"></label></div>
+  <label>المسافة بين الحساس ومستوى الامتلاء (سم)<input id="g" type="number" step="0.1" inputmode="decimal"></label><button class="btn pri" id="sv" onclick="saveCfg()">حفظ</button></div>
+  <div class="tab" id="t2"><label>تفعيل الإشعارات<select id="nf" onchange="saveSet()"><option value="1">مفعّلة</option><option value="0">متوقفة</option></select></label>
+  <div class="row"><label>تنبيه المستوى المنخفض عند (%)<input id="lo" type="number" inputmode="numeric" onchange="saveSet()"></label><label>تنبيه الامتلاء عند (%)<input id="hi" type="number" inputmode="numeric" onchange="saveSet()"></label></div>
+  <label>تنبيه انقطاع الحساس بعد (دقائق)<input id="om" type="number" inputmode="numeric" onchange="saveSet()"></label>
+  <div class="note">تنبيه العوامة (خطر الفيضان) وخلل الحساس يعملان دائمًا عند تفعيل الإشعارات. الإشعارات تعمل طالما الهاتف على نفس شبكة الواي فاي.</div>
+  <button class="btn" onclick="A.askPerm('notif');A.startMonitor()">السماح بالإشعارات</button><button class="btn" onclick="A.batteryExempt()">منع النظام من إيقاف المراقبة (توفير الطاقة)</button></div>
+  <div class="tab" id="t3"><label>اسم الحساس<input id="nm" value="${esc(cd.name)}"></label><button class="btn" onclick="cd.name=$('#nm').value||cd.name;saveD();$('#dn').textContent=cd.name;renderList()">حفظ الاسم</button>
+  <button class="btn" onclick="wizFor()">📶 تغيير شبكة الواي فاي (اقتران بلوتوث)</button>
+  <button class="btn dan" onclick="removeD()">إزالة الحساس</button></div>`;
+  $('#nf').value=set.notif?'1':'0';$('#lo').value=set.low;$('#hi').value=set.high;$('#om').value=set.offMin;
+  $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;document.querySelectorAll('#tabs .btn').forEach(b=>b.classList.toggle('on',b==e.target));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('show',x.id==t))};
+  updD()}
+function wizFor(){const d=cd;closeSheet();wiz(d)}
+function shp(){const c=$('#sh').value=='1';$('#la').textContent=c?'القطر (سم)':'الطول (سم)';$('#lb').style.display=c?'none':''}
+function updD(){const s=cd.s;if(!s||!$('#pc'))return;const p=s.p;document.documentElement.style.setProperty('--c',col(p));
+  $('#lv').setAttribute('transform',`translate(0,${24+256*(1-p/100)-4})`);$('#pc').textContent=Math.round(p);
+  $('#lt').textContent=s.l.toFixed(0)+' L';$('#cp2').textContent=s.cap.toFixed(0)+' L';$('#ds').textContent=s.ok?s.d.toFixed(1)+' cm':'خطأ';
+  $('#wf').textContent=s.sta?`${s.ssid} · ${s.rssi}dBm`:'غير متصل';
+  $('#st').textContent=!cd.on?'الحساس غير متصل':!s.ok?'الحساس لا يستجيب':p>=95?'ممتلئ':p>=60?'جيد':p>=30?'متوسط':p>=15?'منخفض':'حرج';
+  const a=$('#al');a.className='alert';a.style.display='none';
+  if(s.f){a.style.display='block';a.textContent='⚠ العوامة فعّالة — الخزان ممتلئ وتم قطع المضخة'}
+  else if(!s.ok){a.style.display='block';a.className='alert low';a.textContent='تحقق من توصيل حساس الألتراسونيك'}
+  else if(p<15){a.style.display='block';a.className='alert low';a.textContent='مستوى الماء منخفض جدًا'}
+  if(!cd._cfg&&s.cfg){cd._cfg=1;const c=s.cfg;$('#sh').value=c.s;$('#h').value=c.h;$('#g').value=c.g;$('#a').value=c.a;$('#b').value=c.b;shp()}}
+async function saveCfg(){const q=new URLSearchParams({s:$('#sh').value,h:$('#h').value,g:$('#g').value,a:$('#a').value,b:$('#b').value}).toString();
+  const r=await http('POST','http://'+cd.ip+'/api/config',q,cd.token);
+  $('#sv').textContent=r.status==200?'تم الحفظ ✓':r.status==401?'الرمز مرفوض — أعد الاقتران':r.status==400?'قيم غير صالحة':'لا يوجد اتصال';
+  setTimeout(()=>$('#sv').textContent='حفظ',1800);poll()}
+function saveSet(){set={notif:$('#nf').value=='1',low:+$('#lo').value||20,high:+$('#hi').value||95,offMin:+$('#om').value||3};saveS()}
+async function removeD(){if(!confirm('إزالة هذا الحساس من التطبيق؟'))return;
+  try{await http('POST','http://'+cd.ip+'/api/unpair','',cd.token)}catch(e){}
+  devs=devs.filter(x=>x!=cd);saveD();closeSheet();renderList();if(!devs.length)A.stopMonitor()}
+
+renderList();poll();setInterval(poll,3000);if(devs.length)A.startMonitor();
+</script></body></html>
